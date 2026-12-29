@@ -31,7 +31,7 @@
 </div>
 </section>
 <section class="section cv wrap" id="cv">
-<div class="section-heading"><div><h2>Education</h2></div><button class="btn secondary print-btn" id="print">Print academic profile</button></div>
+<div class="section-heading"><div><h2>Education</h2></div></div>
 <div class="education">
 <article><div class="education-info"><img class="school-logo" src="images/ku.png" alt="" width="52" height="52"><div><h3>University of Kansas</h3><p>Ph.D. student, Journalism &amp; Mass Communications</p></div></div><span class="year record-date">Aug 2025–Present</span></article>
 <article><div class="education-info"><img class="school-logo" src="images/xmu.png" alt="" width="52" height="52"><div><h3>Xiamen University</h3><p>M.A., Advertising</p></div></div><span class="year record-date">Sep 2022–Jun 2025</span></article>
@@ -94,7 +94,7 @@
 </ul></div>
 </section>
 <section class="contact" id="contact"><div class="wrap contact-inner">
-<div class="contact-main"><h2>Contact</h2><a class="contact-email" href="mailto:hailongpeng@ku.edu">hailongpeng@ku.edu</a></div>
+<div class="contact-main"><h2>Contact</h2><a class="contact-email" id="copy-email" href="mailto:hailongpeng@ku.edu" title="Click to copy email address" aria-label="Copy email address: hailongpeng@ku.edu">hailongpeng@ku.edu</a><span id="copy-email-status" role="status" aria-live="polite" style="display:block;font-size:0.85rem;margin-top:6px;min-height:1.25em"></span></div>
 <div class="academic-profiles"><h3>Academic Profiles</h3><ul class="profile-links">
 <li><a href="https://www.researchgate.net/profile/Hailong-Peng-5?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">ResearchGate</a></li>
 <li><a href="https://orcid.org/0009-0007-1853-3031" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">ORCID</a></li>
@@ -102,6 +102,34 @@
 </ul></div>
 </div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>© 2026 Hailong Peng</span><a href="#home">Back to top</a></div></footer>
+<footer><div class="wrap footer-inner" style="flex-wrap:wrap"><span>© 2026 Hailong Peng</span><div style="display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap"><button class="btn secondary print-btn" id="print">Print academic profile</button><a href="#home">Back to top</a></div></div></footer>
+<script>
+  const emailLink = document.getElementById('copy-email');
+  const emailStatus = document.getElementById('copy-email-status');
+  let emailFeedbackTimer;
+  emailLink.addEventListener('click', async (event) => {
+    event.preventDefault();
+    const address = emailLink.textContent.trim();
+    try {
+      try {
+        await navigator.clipboard.writeText(address);
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = address;
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(field);
+        field.select();
+        let copied;
+        try { copied = document.execCommand('copy'); } finally { field.remove(); emailLink.focus(); }
+        if (!copied) throw new Error('Copy unavailable');
+      }
+      emailStatus.textContent = 'Email copied!';
+    } catch {
+      emailStatus.textContent = 'Please copy the email address manually.';
+    }
+    clearTimeout(emailFeedbackTimer);
+    emailFeedbackTimer = setTimeout(() => { emailStatus.textContent = ''; }, 3500);
+  });
+</script>
 </body>
 </html>
