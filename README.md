@@ -1,2 +1,2 @@
-# hailongpeng0914.github.io
+# hailongpeng
 Hailong Peng | Academic Website
